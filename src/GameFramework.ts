@@ -45,7 +45,6 @@ class MyGame extends Game {
     }
 
     render(ctx: CanvasRenderingContext2D): void {
-        // ctx.clearRect(0, 0, 800, 600);
         this.a.render(ctx);
         this.b.render(ctx);
     }
