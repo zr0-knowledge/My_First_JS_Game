@@ -14,7 +14,6 @@ class Rectangle {
     }
 
     public update(deltaTime: number): void {
-        // Einfache Bewegung nach rechts
         this.x += this.speed * deltaTime;
     }
 
@@ -29,7 +28,6 @@ class MyGame extends Game {
     private rect2!: Rectangle;
 
     init(): void {
-        // Zwei Rechtecke mit unterschiedlichen Startpunkten, Farben und Geschwindigkeiten
         this.rect1 = new Rectangle(50, 100, "green", 100);
         this.rect2 = new Rectangle(200, 300, "red", 150);
     }
@@ -40,7 +38,7 @@ class MyGame extends Game {
     }
 
     render(ctx: CanvasRenderingContext2D): void {
-        ctx.clearRect(0, 0, 800, 600); // Canvas leeren
+        ctx.clearRect(0, 0, 800, 600);
         this.rect1.render(ctx);
         this.rect2.render(ctx);
     }
