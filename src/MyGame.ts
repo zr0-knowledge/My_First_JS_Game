@@ -97,7 +97,7 @@ function createMap(): number[][] {
     while (queue.length > 0) {
         const curr = queue.shift()!;
         if (curr.dist >= 3) {
-            candidates.push(curr);
+            candidates.push(curr); //enqueue rooms that are at least 3 doors away for potential elevator placement
         }
 
         const centerR = curr.rr * roomSize + Math.floor(roomSize / 2);
