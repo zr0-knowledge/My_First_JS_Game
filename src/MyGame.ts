@@ -65,4 +65,4 @@ if (typeof document !== "undefined") {
     const game = new MyGame();
     const framework = new GameFramework(game, 800, 600, "canvas");
     framework.start();
-}
+} 
