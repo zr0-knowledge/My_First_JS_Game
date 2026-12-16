@@ -27,4 +27,4 @@ describe("Münzsammel-Spiel Unit-Tests", () => {
 
         expect(game.score).toBe(1);
     });
-});
+}); 
