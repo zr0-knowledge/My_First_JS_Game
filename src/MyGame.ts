@@ -1,51 +1,68 @@
 import { Game, GameFramework } from "./index.js";
 
-class Rectangle {
-    private x: number;
-    private y: number;
-    private color: string;
-    private speed: number;
+export class MyGame extends Game {
+    // Spieler (blaues Quadrat)
+    private playerX: number = 375;
+    private playerY: number = 275;
+    private speed: number = 300;
 
-    public constructor(x: number, y: number, color: string, speed: number) {
-        this.x = x;
-        this.y = y;
-        this.color = color;
-        this.speed = speed;
-    }
+    // Münze (roter Kreis)
+    private coinX: number = 200;
+    private coinY: number = 150;
 
-    public update(deltaTime: number): void {
-        // Einfache Bewegung nach rechts
-        this.x += this.speed * deltaTime;
-    }
-
-    public render(ctx: CanvasRenderingContext2D): void {
-        ctx.fillStyle = this.color;
-        ctx.fillRect(this.x, this.y, 50, 50);
-    }
-}
-
-class MyGame extends Game {
-    private rect1!: Rectangle;
-    private rect2!: Rectangle;
+    // Punktestand & Steuerung
+    private score: number = 0;
+    private keys: { [key: string]: boolean } = {};
 
     init(): void {
-        // Zwei Rechtecke mit unterschiedlichen Startpunkten, Farben und Geschwindigkeiten
-        this.rect1 = new Rectangle(50, 100, "green", 100);
-        this.rect2 = new Rectangle(200, 300, "red", 150);
+        // Tastendrücke merken
+        window.addEventListener("keydown", (e) => this.keys[e.key] = true);
+        window.addEventListener("keyup", (e) => this.keys[e.key] = false);
     }
 
     update(deltaTime: number): void {
-        this.rect1.update(deltaTime);
-        this.rect2.update(deltaTime);
+        // 1. Spieler mit Pfeiltasten bewegen
+        if (this.keys["ArrowLeft"]) this.playerX -= this.speed * deltaTime;
+        if (this.keys["ArrowRight"]) this.playerX += this.speed * deltaTime;
+        if (this.keys["ArrowUp"]) this.playerY -= this.speed * deltaTime;
+        if (this.keys["ArrowDown"]) this.playerY += this.speed * deltaTime;
+
+        // 2. Prüfen, ob Spieler die Münze berührt
+        const dx = (this.playerX + 25) - this.coinX;
+        const dy = (this.playerY + 25) - this.coinY;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < 40) {
+            this.score++;
+            // Münze an neue zufällige Position setzen
+            this.coinX = 50 + Math.random() * 700;
+            this.coinY = 50 + Math.random() * 500;
+        }
     }
 
     render(ctx: CanvasRenderingContext2D): void {
-        ctx.clearRect(0, 0, 800, 600); // Canvas leeren
-        this.rect1.render(ctx);
-        this.rect2.render(ctx);
+        // Bildschirm leeren
+        ctx.clearRect(0, 0, 800, 600);
+
+        // Spieler zeichnen (blaues Quadrat)
+        ctx.fillStyle = "blue";
+        ctx.fillRect(this.playerX, this.playerY, 50, 50);
+
+        // Münze zeichnen (roter Kreis)
+        ctx.fillStyle = "red";
+        ctx.beginPath();
+        ctx.arc(this.coinX, this.coinY, 15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Punktestand oben links anzeigen
+        ctx.fillStyle = "black";
+        ctx.font = "24px Arial";
+        ctx.fillText(`Punkte: ${this.score}`, 20, 40);
     }
 }
 
-const game = new MyGame();
-const framework = new GameFramework(game, 800, 600, "canvas");
-framework.start();
+if (typeof document !== "undefined") {
+    const game = new MyGame();
+    const framework = new GameFramework(game, 800, 600, "canvas");
+    framework.start();
+} 
